@@ -2,11 +2,22 @@ import { Dynasty, HistoricalEvent } from '../types';
 
 // Major Dynasties and Periods - Colors optimized for Light Background
 export const DYNASTIES: Dynasty[] = [
-  { id: 'xia', name: 'Xia', chineseName: '夏', startYear: -2070, endYear: -1600, color: '#57534e', description: '中国史书中记载的第一个世袭制朝代。' }, // Stone 600
-  { id: 'shang', name: 'Shang', chineseName: '商', startYear: -1600, endYear: -1046, color: '#b45309', description: '青铜器与甲骨文的鼎盛时期。' }, // Amber 700
-  { id: 'zhou', name: 'Zhou', chineseName: '周', startYear: -1046, endYear: -256, color: '#65a30d', description: '中国历史上最长寿的朝代，儒道思想的起源。' }, // Lime 600
-  { id: 'qin', name: 'Qin', chineseName: '秦', startYear: -221, endYear: -206, color: '#1c1917', description: '第一个大一统帝国，修筑长城，统一度量衡。' }, // Stone 900
-  { id: 'han', name: 'Han', chineseName: '汉', startYear: -202, endYear: 220, color: '#dc2626', description: '汉民族的形成，丝绸之路开通，文明的黄金时代。' }, // Red 600
+  { id: 'xia', name: 'Xia', chineseName: '夏', startYear: -2070, endYear: -1600, color: '#57534e', description: '中国史书中记载的第一个世袭制朝代。' },
+  { id: 'shang', name: 'Shang', chineseName: '商', startYear: -1600, endYear: -1046, color: '#b45309', description: '青铜器与甲骨文的鼎盛时期。' },
+  { id: 'zhou_west', name: 'Western Zhou', chineseName: '西周', startYear: -1046, endYear: -771, color: '#4d7c0f', description: '礼乐制度奠定，宗法分封。' },
+  { id: 'zhou_east', name: 'Eastern Zhou', chineseName: '东周', startYear: -770, endYear: -256, color: '#84cc16', description: '王室东迁，诸侯争霸，思想繁荣。' },
+  { id: 'spring_autumn', name: 'Spring and Autumn', chineseName: '春秋', startYear: -770, endYear: -403, color: '#22c55e', description: '诸侯争霸，礼崩乐坏，百家争鸣肇始。' },
+  { id: 'ws_qi', name: 'Qi', chineseName: '齐', startYear: -403, endYear: -221, color: '#10b981', description: '战国七雄之一，临淄繁盛。' },
+  { id: 'ws_chu', name: 'Chu', chineseName: '楚', startYear: -403, endYear: -223, color: '#9333ea', description: '战国七雄之一，荆楚文化。' },
+  { id: 'ws_yan', name: 'Yan', chineseName: '燕', startYear: -403, endYear: -222, color: '#3b82f6', description: '战国七雄之一，幽燕之地。' },
+  { id: 'ws_han', name: 'HanState', chineseName: '韩', startYear: -403, endYear: -230, color: '#f59e0b', description: '战国七雄之一，三晋之一。' },
+  { id: 'ws_zhao', name: 'Zhao', chineseName: '赵', startYear: -403, endYear: -228, color: '#14b8a6', description: '战国七雄之一，胡服骑射。' },
+  { id: 'ws_wei', name: 'WeiState', chineseName: '魏', startYear: -403, endYear: -225, color: '#f97316', description: '战国七雄之一，三晋之一。' },
+  { id: 'ws_qin', name: 'QinState', chineseName: '秦（战国）', startYear: -403, endYear: -221, color: '#ef4444', description: '战国七雄之一，终统一六国。' },
+  { id: 'qin', name: 'Qin', chineseName: '秦', startYear: -221, endYear: -206, color: '#1c1917', description: '第一个大一统帝国，修筑长城，统一度量衡。' },
+  { id: 'han_west', name: 'Western Han', chineseName: '西汉', startYear: -202, endYear: 9, color: '#ef4444', description: '汉初至王莽新朝之前，中国古代文明高峰之一。' },
+  { id: 'xin', name: 'Xin', chineseName: '新', startYear: 9, endYear: 25, color: '#f43f5e', description: '王莽建立的新朝，短暂改制与动荡。' },
+  { id: 'han_east', name: 'Eastern Han', chineseName: '东汉', startYear: 25, endYear: 220, color: '#dc2626', description: '光武中兴至汉末，科技与文化继续发展。' },
   { id: 'threekingdoms_wei', name: 'Wei', chineseName: '魏', startYear: 220, endYear: 265, color: '#2563eb', description: '三国时期：曹魏政权。' }, // Blue 600
   { id: 'threekingdoms_shu', name: 'Shu', chineseName: '蜀', startYear: 221, endYear: 263, color: '#16a34a', description: '三国时期：蜀汉政权。' }, // Green 600
   { id: 'threekingdoms_wu', name: 'Wu', chineseName: '吴', startYear: 222, endYear: 280, color: '#d97706', description: '三国时期：东吴政权。' }, // Amber 600
@@ -25,7 +36,7 @@ export const DYNASTIES: Dynasty[] = [
   { id: 'song', name: 'Song', chineseName: '宋', startYear: 960, endYear: 1279, color: '#059669', description: '经济繁荣，科技井喷（火药、指南针、活字印刷）。' }, // Emerald 600
   { id: 'yuan', name: 'Yuan', chineseName: '元', startYear: 1271, endYear: 1368, color: '#4f46e5', description: '蒙古统治，疆域辽阔，东西方交流频繁。' }, // Indigo 600
   { id: 'ming', name: 'Ming', chineseName: '明', startYear: 1368, endYear: 1644, color: '#b91c1c', description: '汉族光复，修故宫，郑和下西洋。' }, // Red 700
-  { id: 'qing', name: 'Qing', chineseName: '清', startYear: 1636, endYear: 1912, color: '#1e40af', description: '最后的封建王朝，奠定现代中国版图。' }, // Blue 800
+  { id: 'qing', name: 'Qing', chineseName: '清', startYear: 1636, endYear: 1912, color: '#1e40af', description: '最后的封建王朝，奠定现代中国版图。' },
   { id: 'shun', name: 'Shun', chineseName: '大顺', startYear: 1644, endYear: 1645, color: '#be123c', description: '李自成建立的短暂政权。' }, // Rose 700
   { id: 'roc', name: 'Republic', chineseName: '中华民国', startYear: 1912, endYear: 1949, color: '#0284c7', description: '帝制结束，共和开启。' }, // Sky 600
   { id: 'prc', name: 'PRC', chineseName: '中华人民共和国', startYear: 1949, endYear: 2025, color: '#e11d48', description: '中华人民共和国，走向复兴。' }, // Rose 600
@@ -43,7 +54,7 @@ export const KEY_EVENTS: HistoricalEvent[] = [
   { year: -1042, title: '周公摄政', type: 'politics', importance: 4 },
   { year: -841, title: '国人暴动 (共和元年)', type: 'politics', importance: 2 },
   { year: -771, title: '犬戎攻破镐京', type: 'war', importance: 2 },
-  { year: -770, title: '平王东迁', type: 'politics', importance: 3 },
+  { year: -770, title: '平王东迁（东周始）', type: 'politics', importance: 2 },
   { year: -685, title: '齐桓公称霸', type: 'politics', importance: 4 },
   { year: -632, title: '城濮之战', type: 'war', importance: 4 },
   { year: -551, title: '孔子诞生', type: 'culture', importance: 1 },
@@ -55,7 +66,14 @@ export const KEY_EVENTS: HistoricalEvent[] = [
   { year: -278, title: '屈原投江', type: 'culture', importance: 3 },
   { year: -260, title: '长平之战', type: 'war', importance: 2 },
   { year: -256, title: '李冰修筑都江堰', type: 'science', importance: 3 },
+  { year: -256, title: '东周灭亡（周赧王亡周）', type: 'politics', importance: 2 },
   { year: -227, title: '荆轲刺秦王', type: 'politics', importance: 4 },
+  { year: -230, title: '秦灭韩', type: 'war', importance: 2 },
+  { year: -228, title: '秦灭赵', type: 'war', importance: 2 },
+  { year: -225, title: '秦灭魏', type: 'war', importance: 2 },
+  { year: -223, title: '秦攻楚（郢陷）', type: 'war', importance: 2 },
+  { year: -222, title: '秦灭燕', type: 'war', importance: 2 },
+  { year: -221, title: '秦灭齐 • 统一六国', type: 'war', importance: 1 },
 
   // --- 秦汉 ---
   { year: -221, title: '秦始皇统一六国', type: 'politics', importance: 1 },
@@ -321,11 +339,13 @@ export const getDynastyPower = (d: Dynasty, year: number): number => {
       }
   }
   
-  let weight = 50; 
-  if (['tang', 'han', 'qing', 'yuan', 'prc', 'ming'].includes(d.id)) weight = 90;
+  let weight = 50;
+  if (['tang', 'han_west', 'han_east', 'qing', 'yuan', 'prc', 'ming'].includes(d.id)) weight = 90;
   if (['song', 'sui'].includes(d.id)) weight = 70;
-  if (['qin', 'zhou', 'shang'].includes(d.id)) weight = 60;
-  if (d.id.startsWith('threekingdoms')) weight = 30; 
+  if (['qin', 'shang', 'zhou_west', 'zhou_east'].includes(d.id)) weight = 60;
+  if (['spring_autumn'].includes(d.id)) weight = 55;
+  if (d.id.startsWith('ws_')) weight = 55;
+  if (d.id.startsWith('threekingdoms')) weight = 30;
 
   return power * weight;
 };

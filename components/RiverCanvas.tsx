@@ -20,6 +20,7 @@ interface LayoutNode {
 const RiverCanvas: React.FC<RiverCanvasProps> = ({ onEventSelect, width, height }) => {
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const isBrowser = typeof window !== 'undefined'
 
   // Viewport State: x translation, y translation, k scale
   const [viewport, setViewport] = useState<Viewport>({ x: -width * 0.5, y: 0, k: 0.8 });
@@ -234,6 +235,7 @@ const RiverCanvas: React.FC<RiverCanvasProps> = ({ onEventSelect, width, height 
   };
 
   useEffect(() => {
+    if (!isBrowser) return
     const container = containerRef.current;
     if (container) container.addEventListener('wheel', handleWheel, { passive: false });
     return () => { if (container) container.removeEventListener('wheel', handleWheel); };
